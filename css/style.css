@@ -1,0 +1,127 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+body {
+    background: linear-gradient(135deg, #141414, #1e1e1e);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s ease;
+}
+.calculator {
+    background: #1c1c1c;
+    width: min(95vw, 500px);
+    border-radius: 24px;
+    box-shadow: 
+    0 30px 80px rgba(0, 0, 0, 0.8),
+    0 10px 25px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+.display {
+    min-height: 120px;
+    padding: 28px;
+    background: linear-gradient(180deg, #0f0f0f, #0a0a0a);
+    text-align: right;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.history {
+    font-size: 14px;
+    color: #8c8c8c;
+    min-height: 20px;
+    margin-bottom: 6px;
+}
+#result {
+    width: 100%;
+    font-size: 40px;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    text-align: right;
+    outline: none;
+    font-weight: 500;
+    transition: transform 0.15s ease;
+}
+#result.updated {
+    transform: scale(1.05);
+}
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    padding: 12px;
+}
+.btn {
+    padding: 20px;
+    font-size: 17px;
+    border-radius: 16px;
+    border: none;
+    background: #2b2b2b;
+    color: white;
+    cursor: pointer;
+    transition: 
+        transform 0.1s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+.btn:hover {
+    background: #353535;
+}
+.btn:active {
+    transform: scale(0.95);
+}
+.btn:focus-visible { 
+    outline: 2px solid #4fc3f7;
+    outline-offset: 2px;
+}
+.operator {
+    color: #4fc3f7;
+    background: #333;
+}
+.func {
+    background: #2f2f2f;
+    color: #4fc3f7;
+}
+.equals {
+    background: linear-gradient(135deg, #4fc3f7, #29b6f6);
+    color: #000;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(79, 195, 247, 0.35);
+    grid-row: span 2;
+}
+.zero {
+    grid-column: span 1;
+}
+body.light {
+    background: linear-gradient(135deg, #f3f3f3, #e2e2e2);
+}
+body.light .calculator {
+    background: #ffffff;
+    box-shadow: 
+        0 25px 60px rgba(0, 0, 0, 0.15),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+body.light .display {
+    background: linear-gradient(180deg, #ffffff, #f1f1f1);
+}
+body.light #result {
+    color: #111;
+}
+body.light .btn {
+    background: #f4f4f4;
+    color: #222;
+}
+body.light .btn:hover {
+    background: #e6e6e6;
+}
+body.light .operator, body.light .func {
+    color: #007acc;
+}
+body.light .equals {
+    color: #fff;
+}
